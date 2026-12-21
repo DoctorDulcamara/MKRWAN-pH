@@ -1,0 +1,8 @@
+//TTN payload formatter (Console -> Payload formatters -> Uplink -> Custom JavaScript):
+
+function decodeUplink(input) {
+  var b = input.bytes;
+  var ph = ((b[0] << 8) | b[1]);
+  if (ph > 32767) ph -= 65536;
+  return { data: { ph: ph / 100, sensor_mv: (b[2] << 8) | b[3] } };
+}
